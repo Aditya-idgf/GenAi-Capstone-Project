@@ -137,7 +137,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [composer, setComposer] = useState('')
   const [collection, setCollection] = useState('default')
   const [sourceCount, setSourceCount] = useState(6)
-  const [model, setModel] = useState('llama-3.1-8b-instant')
+  const [model, setModel] = useState('openai/gpt-oss-20b')
   const [isUploading, setIsUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([])
@@ -182,14 +182,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           setActiveProjectId(ps[0].id)
         }
       })
-      .catch(() => {})
+      .catch(() => { })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const refreshStats = useCallback(() => {
     if (activeProjectId === null) return
     fetchProjectStats(activeProjectId)
       .then(setStats)
-      .catch(() => {})
+      .catch(() => { })
   }, [activeProjectId])
 
   useEffect(() => {
@@ -310,7 +310,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     try {
       const list = await fetchSessions(projectId)
       setSessions((prev) => ({ ...prev, [projectId]: list }))
-    } catch {}
+    } catch { }
   }, [])
 
   const openSession = useCallback(async (sess: ApiChatSession) => {
@@ -330,7 +330,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         sources: parseSources(m.sources),
       }))
       setMessages(formatted)
-    } catch {}
+    } catch { }
   }, [])
 
   const removeSession = useCallback(
@@ -375,7 +375,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       // Fire-and-forget the API call; ignore 404 for optimistic sessions
       try {
         await deleteSession(sessionId)
-      } catch {}
+      } catch { }
     },
     [activeSessionId, activeProjectId, showToast],
   )
@@ -392,7 +392,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         const doc = await uploadDocument(activeProjectId, file)
         refreshStats()
         // Refresh project list so document_count updates immediately
-        fetchProjects().then(setProjects).catch(() => {})
+        fetchProjects().then(setProjects).catch(() => { })
         showToast(`Uploaded ${doc.filename} successfully`, 'success')
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : 'Upload failed'

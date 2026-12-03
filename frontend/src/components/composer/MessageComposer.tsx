@@ -5,8 +5,8 @@ import { useWorkspace } from '../../state/WorkspaceContext'
 import { ComposerSelect } from './ComposerSelect'
 import { SourceFilterSelect } from './SourceFilterSelect'
 
-const LINE_H     = 23
-const MIN_ROWS   = 1
+const LINE_H = 23
+const MIN_ROWS = 1
 const MAX_HEIGHT = LINE_H * 6 + 22
 
 export function MessageComposer() {
@@ -110,7 +110,7 @@ export function MessageComposer() {
             value={model}
             onChange={setModel}
             options={MODELS.map((m) => ({
-              label: m === 'llama-3.1-8b-instant' ? 'Llama 3.1 8B (Groq)' : m,
+              label: m === 'openai/gpt-oss-20b' ? 'Llama 3.1 8B (Groq)' : m,
               value: m,
             }))}
           />
