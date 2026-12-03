@@ -1,10 +1,6 @@
 # GenAi-Capstone-Project
 ## This repo will contain all the code we wrote for the GenAI capstone project.
 
-# GenAi-Capstone-Project
-
-This repository contains all the code developed for the GenAI Capstone Project.
-
 ## Execution Steps
 
 Follow the steps below to run the GenAI Capstone Project locally.
